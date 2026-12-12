@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MÉTODO 5H · Descubra o seu perfil de rotina</title>
+<meta name="description" content="Responda em 2 minutos e descubra o que está travando a sua rotina de saúde. Resultado na hora.">
+<meta property="og:title" content="Descubra o que está travando a sua rotina de saúde">
+<meta property="og:description" content="Quiz gratuito, 2 minutos, resultado na hora.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23FF5A1F'/><text x='32' y='42' font-family='Arial' font-weight='900' font-size='26' text-anchor='middle' fill='white'>5H</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFF7F0; --card:#FFFFFF; --ink:#2A1A10; --muted:#7A6A60;
+    --orange:#FF5A1F; --orange-2:#FF8A00; --pink:#FF3D7F;
+    --green:#12C25E; --green-dark:#0A9A48; --line:#F1E3D6; --soft:#FFE9DC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+  .app{max-width:520px;margin:0 auto;padding:16px 18px 40px;min-height:100vh;display:flex;flex-direction:column}
+  .hl{background:linear-gradient(90deg,var(--orange),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* Topo */
+  .top{display:flex;align-items:center;gap:12px;height:44px}
+  .back{width:36px;height:36px;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;border-radius:10px}
+  .back:hover{background:var(--soft)}
+  .back[hidden]{visibility:hidden;display:grid}
+  .logo{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:.02em}
+  .logo b{background:linear-gradient(135deg,var(--orange),var(--pink));color:#fff;border-radius:10px;padding:5px 9px;font-size:14px;box-shadow:0 4px 12px rgba(255,90,31,.35)}
+  .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 26px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange-2),var(--orange),var(--pink));border-radius:99px;transition:width .35s ease}
+
+  .screen{animation:in .35s ease both}
+  @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  h1{font-size:clamp(25px,7vw,32px);line-height:1.15;font-weight:800;text-align:center;text-transform:uppercase}
+  h2{font-size:clamp(21px,5.8vw,25px);line-height:1.25;font-weight:700;text-align:center;margin-bottom:8px}
+  .sub{text-align:center;color:var(--muted);font-size:14.5px;margin-bottom:20px}
+
+  /* Opções */
+  .opts{display:grid;gap:11px;margin-top:18px}
+  .opts.grid2{grid-template-columns:1fr 1fr}
+  .opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;font:600 15.5px "Poppins",sans-serif;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,transform .08s}
+  .opt:hover{border-color:#FFC3A3}
+  .opt:active{transform:scale(.985)}
+  .opt .em{font-size:24px;flex:none;width:30px;text-align:center}
+  .opt.sel{border-color:var(--orange);background:#FFF1E8}
+  .grid2 .opt{flex-direction:column;justify-content:center;text-align:center;padding:20px 10px;gap:8px}
+  .grid2 .opt .em{font-size:34px;width:auto}
+  .opt .chk{margin-left:auto;width:22px;height:22px;border-radius:7px;border:2px solid #E5D3C4;flex:none;position:relative}
+  .opt.sel .chk{background:var(--orange);border-color:var(--orange)}
+  .opt.sel .chk::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+
+  /* Botões */
+  .cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:18px;padding:19px 20px;margin-top:22px;font:700 16.5px "Poppins",sans-serif;color:#fff;text-decoration:none;cursor:pointer;background:linear-gradient(135deg,var(--orange),var(--pink));box-shadow:0 10px 24px rgba(255,61,127,.30)}
+  .cta.green{background:var(--green);box-shadow:0 6px 0 var(--green-dark),0 14px 26px rgba(18,194,94,.32);text-transform:uppercase;letter-spacing:.01em}
+  .cta.green:active{transform:translateY(4px);box-shadow:0 2px 0 var(--green-dark)}
+  .cta:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+  .pulse{animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+  .ticks{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:12.5px;color:var(--muted)}
+  .ticks span::before{content:"✓ ";color:var(--green);font-weight:800}
+
+  /* Capa */
+  .hero-art{position:relative;margin:20px auto 6px;width:100%;aspect-ratio:1/0.78;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 20% 10%,#FFB347 0%,var(--orange) 45%,var(--pink) 100%);display:grid;place-items:center;box-shadow:0 18px 40px rgba(255,90,31,.32)}
+  .clock{width:58%;aspect-ratio:1;border-radius:50%;background:#fff;position:relative;box-shadow:inset 0 0 0 10px rgba(255,255,255,.55),0 14px 30px rgba(0,0,0,.18)}
+  .clock::before,.clock::after{content:"";position:absolute;left:50%;bottom:50%;background:var(--ink);border-radius:6px;transform-origin:50% 100%}
+  .clock::before{width:7px;height:28%;margin-left:-3.5px;transform:rotate(150deg)}
+  .clock::after{width:5px;height:38%;margin-left:-2.5px;transform:rotate(0deg)}
+  .clock span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--orange);padding-top:46%}
+  .clock i{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--orange)}
+  .chip{position:absolute;background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+  .chip.a{left:14px;top:16px}.chip.b{right:14px;bottom:18px}.chip.c{left:18px;bottom:22px}
+
+  /* Interstício com a história */
+  .story{background:var(--card);border-radius:22px;padding:22px;border:2px solid var(--line);margin-top:10px}
+  .story p{font-size:15px;color:#4A3A30;margin-bottom:12px}
+  .tl{display:grid;gap:9px;margin-top:6px}
+  .tl div{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:11px 13px;font-size:14px}
+  .tl strong{background:linear-gradient(135deg,var(--orange),var(--pink));color:#fff;border-radius:10px;padding:5px 9px;font-size:12px;white-space:nowrap}
+  .note{font-size:12px;color:var(--muted);font-style:italic;margin-top:12px}
+
+  /* Carregando */
+  .loader{width:150px;height:150px;margin:26px auto 22px;position:relative}
+  .loader svg{transform:rotate(-90deg)}
+  .loader b{position:absolute;inset:0;display:grid;place-items:center;font-size:32px;font-weight:800}
+  .steps{display:grid;gap:12px;max-width:340px;margin:0 auto}
+  .steps div{display:flex;gap:12px;align-items:center;font-size:15px;color:var(--muted);transition:color .3s}
+  .steps div i{width:22px;height:22px;border-radius:50%;border:2px solid #E5D3C4;flex:none;position:relative;transition:all .3s}
+  .steps div.ok{color:var(--ink);font-weight:600}
+  .steps div.ok i{background:var(--green);border-color:var(--green)}
+  .steps div.ok i::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+
+  /* Resultado */
+  .profile{border-radius:24px;padding:24px 22px;color:#fff;background:linear-gradient(135deg,var(--orange),var(--pink));box-shadow:0 16px 34px rgba(255,61,127,.28);text-align:center}
+  .profile small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;opacity:.9}
+  .profile .name{font-size:27px;font-weight:800;line-height:1.15;margin:6px 0 10px}
+  .profile p{font-size:14.5px;opacity:.95}
+  .block{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;margin-top:16px}
+  .block h3{font-size:17px;font-weight:700;margin-bottom:12px}
+  .list{list-style:none;display:grid;gap:10px}
+  .list li{display:flex;gap:10px;font-size:14.5px;align-items:flex-start}
+  .list li::before{content:"";flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat}
+  .plan-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .plan-row:last-child{border:0}
+  .plan-row span:first-child{color:var(--muted)}
+  .plan-row span:last-child{font-weight:700;text-align:right}
+
+  .offer{background:var(--card);border:3px solid var(--orange);border-radius:26px;padding:24px 20px;margin-top:18px;position:relative}
+  .offer .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--orange),var(--pink));color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;padding:7px 14px;border-radius:999px;white-space:nowrap}
+  .price{text-align:center;margin:18px 0 4px}
+  .price s{color:var(--muted);font-size:15px}
+  .price .v{font-size:54px;font-weight:800;line-height:1.05}
+  .price .v sup{font-size:22px;vertical-align:top;position:relative;top:12px;margin-right:4px}
+  .price p{font-size:13.5px;color:var(--muted)}
+  .safe{display:flex;gap:12px;align-items:center;background:#EAFBF1;border-radius:16px;padding:14px;margin-top:16px;font-size:13.5px}
+  .safe b{font-size:26px}
+  details{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:15px 16px;margin-top:10px}
+  summary{list-style:none;cursor:pointer;font-weight:600;font-size:14.5px;display:flex;justify-content:space-between;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-weight:800;color:var(--orange)}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:8px;font-size:14px;color:#4A3A30}
+  .foot{margin-top:30px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.55}
+  .foot a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <button class="back" id="back" aria-label="Voltar" hidden>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <span class="logo"><b>5H</b> MÉTODO 5H</span>
+  </div>
+  <div class="bar" id="barWrap" hidden><i id="bar"></i></div>
+  <main id="view"></main>
+</div>
+
+<script>
+/* Cole aqui o link de checkout da Kiwify quando estiver pronto */
+const CHECKOUT_URL = "";
+
+const Q = [
+  { id:"idade", type:"grid", title:'Qual a sua <span class="hl">idade</span>?', opts:[
+    ["🌱","18 a 27 anos"],["🌿","28 a 39 anos"],["🌳","40 a 54 anos"],["🌻","55 anos ou mais"]]},
+  { id:"rotina", type:"single", title:'Como está a sua <span class="hl">rotina</span> hoje?', opts:[
+    ["🏃","Corrida, mal tenho tempo para mim"],["🔁","Começo, paro e recomeço sempre"],["🛋️","Parada, sem nenhuma atividade"],["💪","Já me movimento, mas sem constância"]]},
+  { id:"obstaculos", type:"multi", title:'O que mais <span class="hl">atrapalha</span> você hoje?', sub:"Pode marcar mais de uma opção", opts:[
+    ["🌙","Vontade de comer à noite"],["🍫","Doce"],["🛵","Delivery e lanches"],["⏰","Falta de tempo"],["😮‍💨","Cansaço"],["🤯","Estresse"],["🎉","Festas e rolês"]]},
+  { id:"horario", type:"single", title:'Em que horário você teria <span class="hl">30 minutos</span> só para você?', opts:[
+    ["🌅","Bem cedo, antes de tudo"],["☀️","Na hora do almoço"],["🌇","No fim da tarde"],["🌙","À noite"]]},
+  { id:"sono", type:"single", title:'Como anda o seu <span class="hl">sono</span>?', opts:[
+    ["😴","Durmo bem e acordo disposto(a)"],["🥱","Durmo pouco, sempre cansado(a)"],["📱","Fico no celular até tarde"],["🔄","Acordo várias vezes"]]},
+  { id:"agua", type:"single", title:'Quanta <span class="hl">água</span> você bebe por dia?', opts:[
+    ["💧","Quase nada, esqueço de beber"],["🥤","De 2 a 4 copos"],["🫗","Uns 6 copos"],["🌊","Bebo bastante, mais de 8 copos"]]},
+  { id:"tentativas", type:"single", title:'Você já tentou mudar seus <span class="hl">hábitos</span> antes?', opts:[
+    ["🔁","Várias vezes, mas não consegui manter"],["🤏","Uma ou duas vezes"],["🆕","Nunca tentei de verdade"]]},
+  { id:"historia", type:"story" },
+  { id:"limitacao", type:"single", title:'Você tem alguma <span class="hl">limitação física</span>?', sub:"Joelho, ombro, coluna ou outra", opts:[
+    ["🦵","Sim, tenho uma ou mais limitações"],["🤔","Às vezes sinto dores"],["✅","Não tenho limitações"]]},
+  { id:"objetivos", type:"multi", title:'O que você mais quer <span class="hl">conquistar</span>?', sub:"Pode marcar mais de uma opção", opts:[
+    ["⚡","Mais disposição no dia a dia"],["😌","Dormir melhor"],["🪞","Autoestima de volta"],["👕","Me sentir bem nas minhas roupas"],["❤️","Cuidar da minha saúde"],["🗓️","Uma rotina organizada"]]},
+  { id:"compromisso", type:"single", title:'Você toparia seguir uma rotina simples por <span class="hl">30 dias</span>?', opts:[
+    ["🔥","Sim, quero começar agora"],["🙏","Quero, mas tenho medo de desistir"],["🤷","Ainda tenho dúvidas"]]},
+];
+
+const A = {};
+let i = -1;           // -1 = capa
+const hist = [];
+const view = document.getElementById("view");
+const back = document.getElementById("back");
+const barWrap = document.getElementById("barWrap");
+const bar = document.getElementById("bar");
+
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const go = n => { hist.push(i); i = n; render(); window.scrollTo({top:0}); };
+back.onclick = () => { if (hist.length) { i = hist.pop(); render(); } };
+
+function render(){
+  back.hidden = i < 0 || i >= Q.length;
+  barWrap.hidden = i < 0 || i >= Q.length;
+  if (i >= 0 && i < Q.length) bar.style.width = ((i + 1) / (Q.length + 1) * 100) + "%";
+  if (i < 0) return cover();
+  if (i >= Q.length) return loading();
+  const q = Q[i];
+  if (q.type === "story") return story();
+  const multi = q.type === "multi";
+  const cls = q.type === "grid" ? "opts grid2" : "opts";
+  const sel = new Set(multi ? (A[q.id] || []) : []);
+  view.innerHTML = `<section class="screen">
+      <h2>${q.title}</h2>${q.sub ? `<p class="sub">${q.sub}</p>` : ""}
+      <div class="${cls}">${q.opts.map(([e,t],k)=>`<button class="opt${sel.has(t)?" sel":""}" data-k="${k}"><span class="em">${e}</span><span>${esc(t)}</span>${multi?'<span class="chk"></span>':""}</button>`).join("")}</div>
+      ${multi ? `<button class="cta" id="next" ${sel.size?"":"disabled"}>Continuar</button>` : ""}
+    </section>`;
+  view.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    const t = q.opts[b.dataset.k][1];
+    if (multi) {
+      sel.has(t) ? sel.delete(t) : sel.add(t);
+      b.classList.toggle("sel");
+      A[q.id] = [...sel];
+      document.getElementById("next").disabled = !sel.size;
+    } else {
+      b.classList.add("sel"); A[q.id] = t;
+      setTimeout(() => go(i + 1), 220);
+    }
+  });
+  if (multi) document.getElementById("next").onclick = () => go(i + 1);
+}
+
+function cover(){
+  view.innerHTML = `<section class="screen">
+    <h1>Descubra o que está <span class="hl">travando</span> a sua rotina de saúde</h1>
+    <p class="sub" style="margin-top:12px">Responda 10 perguntas rápidas e receba o seu perfil de rotina na hora.</p>
+    <div class="hero-art" aria-hidden="true">
+      <div class="clock"><i></i><span>5:00</span></div>
+      <div class="chip a">⏰ 5h da manhã</div>
+      <div class="chip b">💪 Disciplina</div>
+    </div>
+    <button class="cta green pulse" id="start">Quero descobrir meu perfil</button>
+    <div class="ticks"><span>100% gratuito</span><span>Leva 2 minutos</span><span>Resultado na hora</span></div>
+  </section>`;
+  document.getElementById("start").onclick = () => go(0);
+}
+
+function story(){
+  view.innerHTML = `<section class="screen">
+    <h2>Eu também já estive <span class="hl">travado</span></h2>
+    <div class="story">
+      <p>Oi, eu sou o David. No começo de 2025 eu vivia cansado, comia por estresse à noite e minha pressão estava sempre alta.</p>
+      <p>O que mudou tudo não foi motivação. Foi uma <b>rotina simples, repetida todos os dias às 5h da manhã</b>.</p>
+      <div class="tl">
+        <div><strong>Fev 2025</strong>Decidi cuidar de mim, com médico e nutricionista</div>
+        <div><strong>Dez 2025</strong>Cheguei ao meu objetivo com treino e constância</div>
+        <div><strong>2026</strong>Um ano inteiro mantendo a nova rotina</div>
+      </div>
+      <p class="note">Experiência pessoal. Cada corpo responde de um jeito.</p>
+    </div>
+    <button class="cta" id="next">Continuar</button>
+  </section>`;
+  document.getElementById("next").onclick = () => go(i + 1);
+}
+
+function loading(){
+  const items = ["Analisando a sua rotina","Mapeando os seus obstáculos","Ajustando ao seu horário","Montando o seu perfil"];
+  view.innerHTML = `<section class="screen">
+    <h2>Montando o seu <span class="hl">perfil</span>…</h2>
+    <div class="loader"><svg viewBox="0 0 120 120" width="150" height="150"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#FF8A00"/><stop offset="1" stop-color="#FF3D7F"/></linearGradient></defs>
+      <circle cx="60" cy="60" r="52" fill="none" stroke="#F1E3D6" stroke-width="10"/>
+      <circle id="ring" cx="60" cy="60" r="52" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><b id="pct">0%</b></div>
+    <div class="steps">${items.map(t=>`<div><i></i>${t}</div>`).join("")}</div>
+  </section>`;
+  const ring = document.getElementById("ring"), pct = document.getElementById("pct");
+  const rows = view.querySelectorAll(".steps div");
+  let p = 0;
+  const t = setInterval(() => {
+    p += 2;
+    ring.style.strokeDashoffset = 326.7 * (1 - p / 100);
+    pct.textContent = p + "%";
+    rows.forEach((r, k) => { if (p >= (k + 1) * 24) r.classList.add("ok"); });
+    if (p >= 100) { clearInterval(t); setTimeout(result, 450); }
+  }, 70);
+}
+
+function profileOf(){
+  const obs = A.obstaculos || [];
+  const night = obs.some(o => /noite|Doce|Delivery|Estresse/.test(o));
+  if (/Começo, paro/.test(A.rotina || "") || /Várias vezes/.test(A.tentativas || ""))
+    return ["O Recomeço Constante","Você tem vontade e já tentou várias vezes. O que falta não é força: é uma rotina simples o bastante para não precisar recomeçar toda segunda-feira."];
+  if (night)
+    return ["A Rotina Sabotada pela Noite","O seu dia até vai bem, mas à noite o cansaço e o estresse viram comida. Esse foi exatamente o meu caso, e é o primeiro ponto que o método ataca."];
+  if (/Corrida/.test(A.rotina || "") || obs.includes("Falta de tempo"))
+    return ["O Sem Tempo","A sua agenda engole o seu dia. Você precisa de um horário fixo e curto, que não dependa de sobrar tempo."];
+  return ["O Pronto para Começar","Você já tem uma boa base. Falta transformar a vontade em um passo a passo diário, com horário e regras claras."];
+}
+
+const chapter = {
+  "Vontade de comer à noite":"Fome emocional: como diferenciar fome de vontade",
+  "Doce":"As regras de alimentação que eu segui",
+  "Delivery e lanches":"Lista de compras e cardápio simples",
+  "Falta de tempo":"Rotina hora a hora com horário fixo",
+  "Cansaço":"Água e sono: os hábitos que seguram o resto",
+  "Estresse":"Fome emocional e o que fazer quando ela bate",
+  "Festas e rolês":"Rolês, festas e tentações"
+};
+
+function result(){
+  hist.length = 0;
+  const [name, desc] = profileOf();
+  const obs = (A.obstaculos || []).slice(0, 4);
+  const hor = (A.horario || "Bem cedo, antes de tudo").replace(/,.*/, "");
+  const goals = (A.objetivos || ["Cuidar da minha saúde"]).slice(0, 3);
+  const lim = /Sim|dores/.test(A.limitacao || "");
+  view.innerHTML = `<section class="screen">
+    <div class="profile"><small>O SEU PERFIL DE ROTINA</small><div class="name">${esc(name)}</div><p>${esc(desc)}</p></div>
+
+    <div class="block">
+      <h3>O seu plano com o Método 5h</h3>
+      <div class="plan-row"><span>Seu horário fixo</span><span>${esc(hor)}</span></div>
+      <div class="plan-row"><span>Primeiro foco</span><span>${esc(obs[0] || "Rotina diária")}</span></div>
+      <div class="plan-row"><span>Seu objetivo</span><span>${esc(goals[0])}</span></div>
+      <div class="plan-row"><span>Duração do plano</span><span>30 dias</span></div>
+    </div>
+
+    <div class="block">
+      <h3>Capítulos feitos para o seu perfil</h3>
+      <ul class="list">
+        ${obs.map(o => `<li>${esc(chapter[o] || o)}</li>`).join("")}
+        ${lim ? "<li>Treino possível: como eu treinei com joelho operado e problema no ombro</li>" : ""}
+        <li>Plano de 30 dias com checklist diário</li>
+        <li>Comandos de IA para acompanhar tudo de graça</li>
+      </ul>
+    </div>
+
+    <div class="offer">
+      <span class="tag">🔥 PREÇO DE LANÇAMENTO</span>
+      <ul class="list" style="margin-top:8px">
+        <li>Playbook Método 5h completo (PDF)</li>
+        <li>Minha rotina hora a hora, cardápio e lista de compras</li>
+        <li>Plano de 30 dias + checklist diário</li>
+        <li>Acesso imediato, para sempre, sem mensalidade</li>
+      </ul>
+      <div class="price"><p>por apenas</p><div class="v"><sup>R$</sup>10,00</div><p>pagamento único</p></div>
+      <a class="cta green pulse" id="buy" href="${CHECKOUT_URL || "#"}">Quero o meu plano agora</a>
+      <div class="ticks"><span>Compra segura</span><span>Acesso no e-mail</span><span>Celular e PC</span></div>
+      <div class="safe"><b>🛡️</b><span><strong>7 dias de garantia.</strong> Se não fizer sentido para você, é só pedir o reembolso.</span></div>
+    </div>
+
+    <details><summary>É uma dieta?</summary><p>Não. É a rotina que eu segui, com princípios simples. As quantidades certas para você devem ser definidas com um nutricionista.</p></details>
+    <details><summary>Preciso de academia?</summary><p>Não. O playbook traz opções para começar em casa ou com caminhada. O mais importante é o horário fixo.</p></details>
+    <details><summary>Como recebo?</summary><p>Logo após a compra, o acesso chega no seu e-mail. É só baixar o PDF e começar.</p></details>
+
+    <p class="foot">Este material compartilha uma experiência pessoal e não substitui acompanhamento médico, nutricional ou de educação física. Os resultados variam de pessoa para pessoa. O perfil do quiz é uma orientação de rotina, não um diagnóstico.<br>Este site não faz parte do Facebook nem da Meta Platforms, Inc. · <a href="/privacidade.html">Política de privacidade</a></p>
+  </section>`;
+  const buy = document.getElementById("buy");
+  if (!CHECKOUT_URL) buy.onclick = e => { e.preventDefault(); alert("Link de compra em breve!"); };
+}
+
+render();
+</script>
+</body>
+</html>
